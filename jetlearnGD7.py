@@ -16,13 +16,14 @@ BossBullets = []
 alien_bullets = []
 boss = None
 healthreduction = 0 
-hearts_left = 3
+hearts_left = 6
 heart1 = Actor("heart.png")
 heart1.pos = (20,20)
 heart2 = Actor("heart.png")
 heart2.pos = (50,20)
 heart3 = Actor("heart.png")
 heart3.pos = (80,20)
+halfheart = Actor("halfheart.png")
 def alienspawn():
     global wave_count, boss, health
     if wave_count == 1:
@@ -80,15 +81,24 @@ def draw():
         spaceship.draw()
     for alien in aliens:
         alien.draw()
-    if hearts_left == 3:
+    if hearts_left >= 2:
+        heart1.image = "heart.png" 
         heart1.draw()
+    elif hearts_left == 1:
+        heart1.image = "halfheart.png"
+        heart1.draw()
+    if hearts_left >= 4:
+        heart2.image = "heart.png"
         heart2.draw()
+    elif hearts_left == 3:
+        heart2.image = "halfheart.png"
+        heart2.draw()
+    if hearts_left >= 6:
+        heart3.image = "heart.png"
         heart3.draw()
-    elif hearts_left ==2:
-        heart1.draw()
-        heart2.draw()
-    elif hearts_left ==1:
-        heart1.draw()
+    elif hearts_left == 5:
+        heart3.image = "halfheart.png"
+        heart3.draw()
     if hearts_left == 0:
         screen.blit("space.jpg", (0, -100))
         spaceship.draw()
