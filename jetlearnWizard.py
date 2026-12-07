@@ -22,7 +22,7 @@ def draw():
     screen.blit("dungeon.jpg" ,(0,0))
     for fireball in fireballs:
         fireball.draw()
-    for monster in monsters:
+    for monster in monsters[:]:
         monster.draw()
     wizard.draw()
 def update():
@@ -36,22 +36,23 @@ def update():
         wizard.image = "wizardr.png"
         wizard.x += 5 
         Dir = 1
-    for monster in monsters:
+    for monster in monsters[:]:
         monster.x += 2 * monster.direction
         if monster.x < -50 or monster.x > WIDTH + 50:
             monsters.remove(monster)
 
     for fireball in list (fireballs.keys()):
         fireball.x += (6 * fireballs[fireball])
-        
+        if  fireball.x < 0 or fireball.x > WIDTH:
+                del fireballs[fireball]
+                continue
         for monster in monsters[:]:
             if fireball.colliderect(monster) and monster in monsters and fireball in fireballs:
                 monsters.remove(monster)
                 
                 del fireballs[fireball]
-        if  fireball.x < 0 or fireball.x > WIDTH:
-                del fireballs[fireball]
-                continue
+                break
+        
     
 
     if (keyboard.w or keyboard.space) and can_jump and wizard.y >= 265:
@@ -77,7 +78,7 @@ def monsp():
         monster.direction = 1
         monster.image = "monster.png"
     monsters.append(monster)
-    clock.schedule(monsp, random.randint(0,2))
+    clock.schedule(monsp, random.randint(1,2))
 monsp()
 
 def allow_shoot():
